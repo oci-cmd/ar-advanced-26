@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/P1_ARBasicsScene.unity
-    guid: abd002a8e8496f240bf3b5b9f0a1c250
+    path: Assets/Scenes/P2_TrackingDiagnosticsScene.unity
+    guid: 7e5306d99eaf0854eaf088e32a67a252
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 8b5716d7bb865f44794ce9b7431984da, type: 2}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 42825280d0b0b8742b587304973c0f66, type: 2}
