@@ -1,0 +1,10 @@
+{
+  "device_id": "LAB-NODE-01",
+  "mahasiswa_nama": "Rosidin, S.Kom., M.Kom.",
+  "mahasiswa_nim": "DOSEN-RPL",
+  "status_alarm": "AMAN",
+  "pesan": "Data tersinkron langsung dari GitHub Cloud JSON",
+  "suhu": 26.8,
+  "kelembapan": 58,
+  "model_scale": 0.25
+}
