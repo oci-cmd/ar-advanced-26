@@ -16,8 +16,10 @@ Branch aktif (`tugas-2-p4-p7`) berisi implementasi lengkap **Tugas 2 Terpadu (Pe
 | **Google ARCore XR Plugin** | `com.unity.xr.arcore` (`5.1.6`) |
 | **XR Plug-in Management** | `com.unity.xr.management` (`4.5.2`) — Loader: **Google ARCore** (`InitManagerOnStart = true`) |
 | **Graphics API (Android)** | **OpenGLES3** saja *(Vulkan dihapus)* |
-| **Minimum API Level** | **Android 8.0 'Oreo' (API Level 26)** |
-| **Scripting Backend & ABI** | **IL2CPP** + **ARM64** |
+| **Minimum API Level** | **Android 7.0 'Nougat' (API Level 24)** *(Universal v2)* |
+| **Scripting Backend & ABI** | **IL2CPP** + **`ARMv7` (32-bit) & `ARM64` (64-bit)** |
+| **ARCore Requirement** | **`Optional`** + `ARSession.attemptUpdate = false` *(dukungan HP Non-ARCore seperti realme C53)* |
+| **Fallback Non-ARCore** | `ARNonARCoreFallback.cs` (*3-Tier: ARCore SLAM → Gyroscope + WebCam → Accel/Touch + WebCam*) |
 | **Active Input Handling** | **Both** *(Old Input Manager + New Input System)* |
 | **Internet Access** | **Require** (`forceInternetPermission = true` untuk `UnityWebRequest` Cloud JSON) |
 
