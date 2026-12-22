@@ -1,4 +1,4 @@
-# Augmented Reality Advanced (`RKK-0601`) — STMIK IKMI Cirebon
+# Augmented Reality Advanced (`RKK-0601`)
 
 Repositori resmi bahan ajar dan referensi latihan mandiri mata kuliah **Augmented Reality Advanced (`RKK-0601`)** — Program Studi S1 Rekayasa Perangkat Lunak, **STMIK IKMI Cirebon** (Semester Genap TA 2026/2027).  
 **Dosen Pengampu:** Rosidin, S.Kom., M.Kom.
