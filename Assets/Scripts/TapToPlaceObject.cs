@@ -1,6 +1,7 @@
 // FILE: TapToPlaceObject.cs
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
@@ -29,30 +30,55 @@ public class TapToPlaceObject : MonoBehaviour
 
         Touch touch = Input.GetTouch(0);
 
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
+        {
+            return;
+        }
+
         // 2. Hanya mengeksekusi aksi saat jari baru pertama kali menyentuh layar
         if (touch.phase == TouchPhase.Began)
         {
-            // 3. Menembakkan sinar (Raycast) dari koordinat sentuhan layar ke bidang fisik
-            // TrackableType.PlaneWithinPolygon memastikan tembakan mengenai bidang lantai yang sah
-            if (_arRaycastManager.Raycast(touch.position, _hits, TrackableType.PlaneWithinPolygon))
+            // 3A. Jalur ARCore SLAM (perangkat mendukung ARCore)
+            if (!ARNonARCoreFallback.IsFallbackActive && _arRaycastManager != null && _arRaycastManager.enabled)
             {
-                // Mengambil pose (posisi X, Y, Z dan rotasi) dari titik benturan pertama di lantai
-                Pose hitPose = _hits[0].pose;
-
-                if (_spawnedObject == null)
+                if (_arRaycastManager.Raycast(touch.position, _hits, TrackableType.PlaneWithinPolygon))
                 {
-                    // Menampilkan objek baru jika sebelumnya belum ada objek yang dimunculkan
-                    _spawnedObject = Instantiate(objectToPlace, hitPose.position, hitPose.rotation);
-                    Debug.Log("Objek AR berhasil diletakkan pada posisi: " + hitPose.position);
+                    PlaceOrMove(_hits[0].pose.position, _hits[0].pose.rotation);
+                }
+                return;
+            }
+
+            // 3B. Jalur Fallback Non-ARCore (realme C53 / perangkat tanpa ARCore)
+            Camera cam = Camera.main != null ? Camera.main : FindObjectOfType<Camera>();
+            if (cam != null)
+            {
+                Ray ray = cam.ScreenPointToRay(touch.position);
+                if (Physics.Raycast(ray, out RaycastHit hit, 25f))
+                {
+                    PlaceOrMove(hit.point, Quaternion.identity);
                 }
                 else
                 {
-                    // Memindahkan posisi objek yang sudah ada ke lokasi sentuhan baru
-                    _spawnedObject.transform.position = hitPose.position;
-                    _spawnedObject.transform.rotation = hitPose.rotation;
-                    Debug.Log("Posisi objek AR diperbarui ke: " + hitPose.position);
+                    Vector3 fallbackPos = cam.transform.position + cam.transform.forward * 1.2f;
+                    fallbackPos.y = -0.55f;
+                    PlaceOrMove(fallbackPos, Quaternion.identity);
                 }
             }
+        }
+    }
+
+    private void PlaceOrMove(Vector3 pos, Quaternion rot)
+    {
+        if (_spawnedObject == null)
+        {
+            _spawnedObject = Instantiate(objectToPlace, pos, rot);
+            Debug.Log("Objek AR berhasil diletakkan pada posisi: " + pos);
+        }
+        else
+        {
+            _spawnedObject.transform.position = pos;
+            _spawnedObject.transform.rotation = rot;
+            Debug.Log("Posisi objek AR diperbarui ke: " + pos);
         }
     }
 }
