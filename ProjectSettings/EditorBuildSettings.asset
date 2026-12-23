@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/P3_ShaderRenderingScene.unity
-    guid: 668b9b0c56278f54f96b793ac698eb20
+    path: Assets/Scenes/MP42_AngklungGamelanScene.unity
+    guid: b5b4f5c2662426540b7149dcdd123b9f
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 8b5716d7bb865f44794ce9b7431984da, type: 2}
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 42825280d0b0b8742b587304973c0f66, type: 2}
